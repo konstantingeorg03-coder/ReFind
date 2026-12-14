@@ -1,12 +1,29 @@
+import { create } from "../data/videos.js";
 import { html } from "../utils/litHtml.js";
 
 export function addView(ctx){
-    ctx.render(addTemplate());
+    ctx.render(addTemplate(onAdd));
+
+    function onAdd(e){
+        e.preventDefault();
+
+        const data = new FormData(e.target);
+        const link = data.get('link');
+        const description = data.get('description');
+
+        if(link === '' || description === ''){
+            alert('Error -> Empty Input');
+
+            return;
+        }
+
+        create({id: Date.now(), link: link, description: description, createdAt: Date.now()});
+    }
 }
 
-export function addTemplate(){
+export function addTemplate(onAdd){
     return html`
-    <form>
+    <form @submit=${onAdd}>
         <h2>Add Videos</h2>
         <input placeholder="Paste your link" name="link">
         <input placeholder="description" name="description">
