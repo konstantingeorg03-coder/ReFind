@@ -1,5 +1,6 @@
 import { create } from "../data/videos.js";
 import { html } from "../utils/litHtml.js";
+import page from '//unpkg.com/page/page.mjs';
 
 export function addView(ctx){
     ctx.render(addTemplate(onAdd));
@@ -18,6 +19,8 @@ export function addView(ctx){
         }
 
         create({id: Date.now(), link: link, description: description, createdAt: Date.now()});
+
+        page.redirect('/');
     }
 }
 
