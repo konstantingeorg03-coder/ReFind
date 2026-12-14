@@ -1,32 +1,25 @@
 import { html } from "../utils/litHtml.js";
+import { getAll } from "../data/videos.js";
 
 
 export function homeView(ctx){
-    ctx.render(homeTemplate());
+    const showVideos = getAll();
+    ctx.render(homeTemplate(showVideos));
 }
 
-export function homeTemplate(){
+export function homeTemplate(videos){
     return html`
     <section>
         <input placeholder="search video">
         <button>Search</button>
-        <div>
-            <p>Video</p>
-            <p>Description</p>
-            <a href="/edit/1">Edit</a>
-            <button>Delete</button>
-        </div>
-        <div>
-            <p>Video</p>
-            <p>Football</p>
-            <a href="/edit/2">Edit</a>
-            <button>Delete</button>
-        </div>
-        <div>
-            <p>Video</p>
-            <p>Basketball</p>
-            <a href="/edit/3">Edit</a>
-            <button>Delete</button>
-        </div>
+        ${videos.map((video) => {
+            return html`
+            <div>
+                <p>Video</p>
+                <p>${video.description}</p>
+                <a href="/edit/1">Edit</a>
+                <button>Delete</button>
+            </div>`
+        })}
     </section>`
 }
