@@ -15,11 +15,13 @@ export function homeTemplate(videos){
         ${videos.map((video) => {
             return html`
             <div>
-                <p>Video</p>
+                <p>${video.link}</p>
                 <p>${video.description}</p>
-                <a href="/edit/1">Edit</a>
+                <a href="/edit/${video.id}">Edit</a>
                 <button>Delete</button>
             </div>`
         })}
-    </section>`
+
+        ${videos.length === 0 ? html`<h2 class="empty">No videos yet</h2>` : ''}
+    </section>`;
 }
