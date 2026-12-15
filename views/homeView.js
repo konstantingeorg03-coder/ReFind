@@ -1,6 +1,6 @@
 import { html } from "../utils/litHtml.js";
 import { getAll } from "../data/videos.js";
-
+import { getVideoId } from "../utils/getIdVideo.js";
 
 export function homeView(ctx){
     const showVideos = getAll();
@@ -15,7 +15,7 @@ export function homeTemplate(videos){
         ${videos.map((video) => {
             return html`
             <div>
-                <img src="https://img.youtube.com/vi/tj0egEFlOmU/hqdefault.jpg">
+                <img src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">
                 <p>${video.description}</p>
                 <a href="/edit/${video.id}">Edit</a>
                 <button>Delete</button>
