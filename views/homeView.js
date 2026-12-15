@@ -15,7 +15,8 @@ export function homeTemplate(videos){
         ${videos.map((video) => {
             return html`
             <div>
-                <img src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">
+                ${getVideoId(video.link) ? html`<img src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">`
+                : html`<a class="video-card" href="${video.link}">▶ TikTok</a>`}
                 <p>${video.description}</p>
                 <a href="/edit/${video.id}">Edit</a>
                 <button>Delete</button>
