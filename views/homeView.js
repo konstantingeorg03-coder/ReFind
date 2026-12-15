@@ -15,7 +15,7 @@ export function homeTemplate(videos){
         ${videos.map((video) => {
             return html`
             <div>
-                <p>${video.link}</p>
+                <img src="https://img.youtube.com/vi/tj0egEFlOmU/hqdefault.jpg">
                 <p>${video.description}</p>
                 <a href="/edit/${video.id}">Edit</a>
                 <button>Delete</button>
