@@ -22,6 +22,6 @@ export function homeTemplate(videos){
             </div>`
         })}
 
-        ${videos.length === 0 ? html`<h2 class="empty">No videos yet</h2>` : ''}
+        ${videos.length === 0 ? html`<h2 class="empty">No videos yet</h2> <a href="/add">Add Video</a>` : ''}
     </section>`;
 }
