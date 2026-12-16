@@ -3,7 +3,7 @@ export function getAll(){
     if(!data){
         return [];
     }
-    
+
     return JSON.parse(data);
 }
 
@@ -13,4 +13,10 @@ export function create(video){
     videos.push(video);
 
     localStorage.setItem('videos', JSON.stringify(videos));
+}
+
+export function getById(id){
+    const videos = getAll();
+
+    return videos.find((video) => video.id === Number(id));
 }
