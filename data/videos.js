@@ -20,3 +20,14 @@ export function getById(id){
 
     return videos.find((video) => video.id === Number(id));
 }
+
+export function update(id, link, description){
+    const videos = getAll();
+
+    const video = videos.find((video) => video.id === Number(id));
+
+    video.description = description;
+    video.link = link;
+
+    localStorage.setItem('videos', JSON.stringify(videos));
+}
