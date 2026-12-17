@@ -1,13 +1,18 @@
 import { html } from "../utils/litHtml.js";
 import { getAll } from "../data/videos.js";
 import { getVideoId } from "../utils/getIdVideo.js";
+import { deleteVideo } from "../data/videos.js";
 
 export function homeView(ctx){
     const showVideos = getAll();
-    ctx.render(homeTemplate(showVideos));
+    ctx.render(homeTemplate(showVideos, onDelete));
+
+    function onDelete(id){
+        deleteVideo(id);
+    }
 }
 
-export function homeTemplate(videos){
+export function homeTemplate(videos, onDelete){
     return html`
     <section>
         <input placeholder="search video">
@@ -17,10 +22,10 @@ export function homeTemplate(videos){
             <div>
                 ${getVideoId(video.link)
                 ? html`<a href="${video.link}"><img src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg"></a>`
-                : html`<a class="video-card" href="${video.link}">▶ TikTok</a>`}
+                : html`<a class="video-card" href=${video.link}>▶ TikTok</a>`}
                 <p>${video.description}</p>
                 <a href="/edit/${video.id}">Edit</a>
-                <button>Delete</button>
+                <button @click=${() => onDelete(video.id)}>Delete</button>
             </div>`
         })}
 
