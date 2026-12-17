@@ -31,3 +31,11 @@ export function update(id, link, description){
 
     localStorage.setItem('videos', JSON.stringify(videos));
 }
+
+export function deleteVideo(id){
+    const videos = getAll();
+
+    const afterDeleteVideos = videos.filter((video) => video.id !== Number(id));
+
+    localStorage.setItem('videos', JSON.stringify(afterDeleteVideos));
+}
