@@ -9,7 +9,11 @@ export function homeView(ctx){
     ctx.render(homeTemplate(showVideos, onDelete));
 
     function onDelete(id){
-        deleteVideo(id);
+        const question = confirm('Are you sure?');
+
+        if(question){
+            deleteVideo(id);
+        }
 
         page.redirect('/');
     }
