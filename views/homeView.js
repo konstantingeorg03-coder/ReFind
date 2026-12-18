@@ -2,6 +2,7 @@ import { html } from "../utils/litHtml.js";
 import { getAll } from "../data/videos.js";
 import { getVideoId } from "../utils/getIdVideo.js";
 import { deleteVideo } from "../data/videos.js";
+import page from '//unpkg.com/page/page.mjs';
 
 export function homeView(ctx){
     const showVideos = getAll();
@@ -9,6 +10,8 @@ export function homeView(ctx){
 
     function onDelete(id){
         deleteVideo(id);
+
+        page.redirect('/');
     }
 }
 
