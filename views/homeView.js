@@ -6,7 +6,7 @@ import page from '//unpkg.com/page/page.mjs';
 
 export function homeView(ctx){
     const showVideos = getAll();
-    ctx.render(homeTemplate(showVideos, onDelete));
+    ctx.render(homeTemplate(showVideos, onDelete, onSearch));
 
     function onDelete(id){
         const question = confirm('Are you sure?');
@@ -17,13 +17,27 @@ export function homeView(ctx){
 
         page.redirect('/');
     }
+
+    function onSearch(event){
+        event.preventDefault();
+
+        const data = new FormData(event.target);
+        const searchInput = data.get('searchVideo');
+        const lowerInput = searchInput.toLowerCase();
+
+        const searchVideos = showVideos.filter((video) => video.description.toLowerCase().includes(lowerInput));
+
+        ctx.render(homeTemplate(searchVideos, onDelete, onSearch, searchInput));
+    }
 }
 
-export function homeTemplate(videos, onDelete){
+export function homeTemplate(videos, onDelete, onSearch, searchInput){
     return html`
     <section>
-        <input placeholder="search video">
+        <form @submit=${onSearch}>
+        <input name="searchVideo" placeholder="search video">
         <button>Search</button>
+        </form>
         ${videos.map((video) => {
             return html`
             <div>
@@ -36,6 +50,7 @@ export function homeTemplate(videos, onDelete){
             </div>`
         })}
 
-        ${videos.length === 0 ? html`<h2 class="empty">No videos yet</h2> <a href="/add">Add Video</a>` : ''}
+        ${videos.length === 0 && !searchInput ? html`<h2 class="empty">No videos yet</h2> <a href="/add">Add Video</a>` : ''}
+        ${videos.length === 0 && searchInput ? html`<h2 class="empty">No results</h2>` : ''}
     </section>`;
 }
