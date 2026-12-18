@@ -6,6 +6,12 @@ import page from '//unpkg.com/page/page.mjs';
 export function editView(ctx){
     const video = getById(ctx.params.id);
 
+    if(!video){
+        page.redirect('/');
+
+        return;
+    }
+
     ctx.render(editTemplate(video, onEdit));
 
     function onEdit(event){
