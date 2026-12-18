@@ -18,13 +18,17 @@ export function editView(ctx){
         event.preventDefault();
 
         const data = new FormData(event.target);
-        const link = data.get('link');
+        let link = data.get('link');
         const description = data.get('description');
 
         if(link === '' || description === ''){
             alert('Error -> Empty Input!');
 
             return;
+        }
+
+        if(!link.startsWith('http')){
+            link = 'https://' + link;
         }
 
         update(video.id, link, description);
