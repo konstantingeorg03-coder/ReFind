@@ -9,13 +9,17 @@ export function addView(ctx){
         e.preventDefault();
 
         const data = new FormData(e.target);
-        const link = data.get('link');
+        let link = data.get('link');
         const description = data.get('description');
 
         if(link === '' || description === ''){
             alert('Error -> Empty Input');
 
             return;
+        }
+
+        if(!link.startsWith('http')){
+            link = 'https://' + link;
         }
 
         create({id: Date.now(), link: link, description: description, createdAt: Date.now()});
