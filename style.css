@@ -35,7 +35,7 @@ nav a {
     margin-right: 20px;
 }
 
-button, input {
+button, input, .editBtn {
     background-color: #2a2a2a;
     color: white;
     border: none;
