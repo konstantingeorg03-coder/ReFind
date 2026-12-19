@@ -16,11 +16,19 @@ a {
     gap: 20px;
 }
 
-.videos img{
+.videos img {
     width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 20px;
 }
 
-form{
+form {
     margin-top: 28px;
     margin-bottom: 28px;
 }
+
+nav a {
+    margin-right: 20px;
+}
+
