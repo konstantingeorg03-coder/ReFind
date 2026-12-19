@@ -49,3 +49,7 @@ button:hover, .editBtn:hover {
     cursor: pointer;
 }
 
+.videos img {
+    cursor: pointer;
+}
+
