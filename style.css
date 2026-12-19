@@ -44,3 +44,8 @@ button, input, .editBtn {
     font-size: 16px;
 }
 
+button:hover, .editBtn:hover {
+    background-color: #3d3d3d;
+    cursor: pointer;
+}
+
