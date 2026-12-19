@@ -46,6 +46,7 @@ export function homeTemplate(videos, onDelete, onSearch, onPlay, searchInput, pl
         <input name="searchVideo" placeholder="search video">
         <button>Search</button>
         </form>
+        <div class="videos">
         ${videos.map((video) => {
             return html`
             <div>
@@ -60,6 +61,7 @@ export function homeTemplate(videos, onDelete, onSearch, onPlay, searchInput, pl
                 <button @click=${() => onDelete(video.id)}>Delete</button>
             </div>`
         })}
+        </div>
 
         ${videos.length === 0 && !searchInput ? html`<h2 class="empty">No videos yet</h2> <a href="/add">Add Video</a>` : ''}
         ${videos.length === 0 && searchInput ? html`<h2 class="empty">No results</h2>` : ''}
