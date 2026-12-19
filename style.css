@@ -60,10 +60,16 @@ button:hover, .editBtn:hover {
     transition: 0.2s;
 }
 
-header, form {
+header, form, .videos {
     text-align: center;
 }
 
 nav a:hover {
     transform: scale(1.2);
 }
+
+.editBtn {
+    margin-right: 20px;
+}
+
+
