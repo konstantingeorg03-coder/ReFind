@@ -6,7 +6,9 @@ import page from '//unpkg.com/page/page.mjs';
 
 export function homeView(ctx){
     const showVideos = getAll();
-    ctx.render(homeTemplate(showVideos, onDelete, onSearch));
+    let currentVideos = showVideos; 
+
+    ctx.render(homeTemplate(showVideos, onDelete, onSearch, onPlay));
 
     function onDelete(id){
         const question = confirm('Are you sure?');
@@ -27,11 +29,17 @@ export function homeView(ctx){
 
         const searchVideos = showVideos.filter((video) => video.description.toLowerCase().includes(lowerInput));
 
-        ctx.render(homeTemplate(searchVideos, onDelete, onSearch, searchInput));
+        currentVideos = searchVideos; 
+
+        ctx.render(homeTemplate(searchVideos, onDelete, onSearch, onPlay, searchInput));
+    }
+
+    function onPlay(id){
+        ctx.render(homeTemplate(currentVideos, onDelete, onSearch, onPlay, '', id));
     }
 }
 
-export function homeTemplate(videos, onDelete, onSearch, searchInput){
+export function homeTemplate(videos, onDelete, onSearch, onPlay, searchInput, playingId){
     return html`
     <section>
         <form @submit=${onSearch}>
@@ -41,8 +49,10 @@ export function homeTemplate(videos, onDelete, onSearch, searchInput){
         ${videos.map((video) => {
             return html`
             <div>
-                ${getVideoId(video.link)
-                ? html`<a href="${video.link}"><img src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg"></a>`
+                ${video.id === playingId
+                ? html`<iframe width="480" height="360" src="https://www.youtube.com/embed/${getVideoId(video.link)}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                : getVideoId(video.link)
+                ? html`<img @click=${() => onPlay(video.id)} src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">`
                 : html`<a class="video-card" href=${video.link}>▶ TikTok</a>`}
                 <p>${video.description}</p>
                 <a href="/edit/${video.id}">Edit</a>
