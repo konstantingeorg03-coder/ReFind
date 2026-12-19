@@ -51,8 +51,13 @@ button:hover, .editBtn:hover {
     cursor: pointer;
 }
 
-.videos img {
+.videos img:hover {
     cursor: pointer;
+    transform: scale(1.04);
+}
+
+.videos img {
+    transition: 0.2s;
 }
 
 header, form {
