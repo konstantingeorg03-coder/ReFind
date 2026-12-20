@@ -76,5 +76,12 @@ nav a:hover {
     .videos {
         grid-template-columns: 1fr;
     }
+
+    .addForm input, .addForm button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 12px;
+    }
 }
 

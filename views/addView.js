@@ -30,7 +30,7 @@ export function addView(ctx){
 
 export function addTemplate(onAdd){
     return html`
-    <form @submit=${onAdd}>
+    <form @submit=${onAdd} class="addForm">
         <h2>Add Videos</h2>
         <input placeholder="Paste your link" name="link">
         <input placeholder="description" name="description">
