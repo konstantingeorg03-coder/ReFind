@@ -72,4 +72,9 @@ nav a:hover {
     margin-right: 20px;
 }
 
+@media (max-width: 600px){
+    .videos {
+        grid-template-columns: 1fr;
+    }
+}
 
