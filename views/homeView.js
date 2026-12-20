@@ -55,7 +55,7 @@ export function homeTemplate(videos, onDelete, onSearch, onPlay, searchInput, pl
                 <a href=${video.link} target="_blank">Watch with YouTube</a>`
                 : getVideoId(video.link)
                 ? html`<img @click=${() => onPlay(video.id)} src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">`
-                : html`<a class="video-card" href=${video.link}>▶ TikTok</a>`}
+                : html`<a class="video-card" href=${video.link} target="_blank">▶ TikTok</a>`}
                 <p>${video.description}</p>
                 <a href="/edit/${video.id}" class="editBtn">Edit</a>
                 <button @click=${() => onDelete(video.id)}>Delete</button>
