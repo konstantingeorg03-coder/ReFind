@@ -85,3 +85,8 @@ nav a:hover {
     }
 }
 
+input {
+    background-color: white;
+    color: black;
+}
+
