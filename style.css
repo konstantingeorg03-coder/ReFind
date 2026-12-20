@@ -60,7 +60,7 @@ button:hover, .editBtn:hover {
     transition: 0.2s;
 }
 
-header, form, .videos {
+header, form, .videos, .empty {
     text-align: center;
 }
 
