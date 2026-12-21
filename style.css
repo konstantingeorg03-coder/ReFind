@@ -111,3 +111,10 @@ input {
     background-color: white;
     color: black;
 }
+
+.reFindTitle {
+    background-color: #f7f4f4;
+    padding: 8px;
+    border-radius: 20px;
+    color: #9d2121;
+}
