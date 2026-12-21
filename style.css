@@ -44,10 +44,11 @@ button, input, .editBtn {
     border-radius: 999px;
     padding: 8px 16px;
     font-size: 16px;
+    transition: 0.2s;
 }
 
 .deleteBtn:hover {
-    background-color: #c62828;
+    background-color: #9d2121;
     
 }
 
