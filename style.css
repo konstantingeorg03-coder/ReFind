@@ -41,9 +41,18 @@ button, input, .editBtn {
     background-color: #2a2a2a;
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 999px;
     padding: 8px 16px;
     font-size: 16px;
+}
+
+.deleteBtn:hover {
+    background-color: #c62828;
+    
+}
+
+.deleteBtn {
+    background-color: #e53935;
 }
 
 button:hover, .editBtn:hover {
