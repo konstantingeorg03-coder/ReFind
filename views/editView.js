@@ -39,7 +39,7 @@ export function editView(ctx){
 
 export function editTemplate(video, onEdit){
     return html`
-    <form @submit=${onEdit}>
+    <form @submit=${onEdit} class="addForm">
         <h2>Edit Video</h2>
         <input placeholder="Paste your link" name="link" .value="${video.link}">
         <input placeholder="description" name="description" .value="${video.description}">

@@ -135,16 +135,33 @@ header {
     border-radius: 20px;
 }
 
+.addForm {
+    background-color: #1a1a1a;
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 500px;
+    margin: 24px auto;
+}
+
+.addForm input, .addForm button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.addForm button {
+    background-color: #9d2121;
+}
+
+.addForm button:hover {
+    background-color: #7c1b1b;
+}
+
+
 @media (max-width: 600px) {
     .videos {
         grid-template-columns: 1fr;
-    }
-
-    .addForm input, .addForm button {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        margin-bottom: 12px;
     }
     
     body {
