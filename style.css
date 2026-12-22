@@ -16,7 +16,7 @@ a {
     gap: 20px;
 }
 
-.videos img, .videos iframe {
+.videos img, .videos iframe, .addForm img {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
@@ -157,7 +157,6 @@ header {
 .addForm button:hover {
     background-color: #7c1b1b;
 }
-
 
 @media (max-width: 600px) {
     .videos {
