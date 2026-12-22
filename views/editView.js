@@ -13,7 +13,7 @@ export function editView(ctx){
         return;
     }
 
-    ctx.render(editTemplate(video, onEdit));
+    ctx.render(editTemplate(video, onEdit, onPlay, false));
 
     function onEdit(event){
         event.preventDefault();
@@ -36,12 +36,20 @@ export function editView(ctx){
 
         page.redirect('/');
     }
+
+    function onPlay(){
+        ctx.render(editTemplate(video, onEdit, onPlay, true));
+    }
 } 
 
-export function editTemplate(video, onEdit){
+export function editTemplate(video, onEdit, onPlay, isPlaying){
     return html`
     <form @submit=${onEdit} class="addForm">
-        ${getVideoId(video.link) ? html`<img @click=${() => onPlay(video.id)} src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">` : ''}
+        ${isPlaying
+        ? html`<iframe src="https://www.youtube.com/embed/${getVideoId(video.link)}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+        : getVideoId(video.link)
+        ? html`<img @click=${onPlay} src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">`
+        : ''}
         <h2>Edit Video</h2>
         <input placeholder="Paste your link" name="link" .value="${video.link}">
         <input placeholder="description" name="description" .value="${video.description}">
