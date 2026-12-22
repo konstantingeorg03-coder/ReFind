@@ -105,6 +105,14 @@ nav a:hover {
         box-sizing: border-box;
         margin-bottom: 12px;
     }
+    
+    body {
+        padding: 12px;
+    }
+
+    nav a {
+        margin: 0 5px;
+    }
 }
 
 input {
