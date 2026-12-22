@@ -49,7 +49,7 @@ export function homeTemplate(videos, onDelete, onSearch, onPlay, searchInput, pl
         <div class="videos">
         ${videos.map((video) => {
             return html`
-            <div>
+            <div class="card">
                 ${video.id === playingId
                 ? html`<iframe width="480" height="360" src="https://www.youtube.com/embed/${getVideoId(video.link)}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>
                 <a href=${video.link} target="_blank">Watch with YouTube</a>`
