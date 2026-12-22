@@ -94,26 +94,6 @@ nav a:hover {
     border: 3px solid #fe2c55;
 }
 
-@media (max-width: 600px) {
-    .videos {
-        grid-template-columns: 1fr;
-    }
-
-    .addForm input, .addForm button {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        margin-bottom: 12px;
-    }
-    
-    body {
-        padding: 12px;
-    }
-
-    nav a {
-        margin: 0 5px;
-    }
-}
 
 input {
     background-color: white;
@@ -145,4 +125,42 @@ header {
 .card p {
     font-size: 20px;
     font-weight: bold;
+}
+
+.addBtn {
+    background-color: #9d2121;
+    padding: 8px 16px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+    .videos {
+        grid-template-columns: 1fr;
+    }
+
+    .addForm input, .addForm button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 12px;
+    }
+    
+    body {
+        padding: 12px;
+    }
+
+    nav a {
+        margin: 0 5px;
+    }
+
+    .addBtn {
+        font-size: 16px;
+        padding: 8px 12px;
+    }
+
+    header {
+        padding: 0 12px;
+    }
 }
