@@ -1,9 +1,10 @@
 import { create } from "../data/videos.js";
 import { html } from "../utils/litHtml.js";
 import page from '//unpkg.com/page/page.mjs';
+import { getVideoId } from "../utils/getIdVideo.js";
 
 export function addView(ctx){
-    ctx.render(addTemplate(onAdd));
+    ctx.render(addTemplate(onAdd, onLinkInput, ''));
 
     function onAdd(e){
         e.preventDefault();
@@ -26,13 +27,20 @@ export function addView(ctx){
 
         page.redirect('/');
     }
+
+    function onLinkInput(event){
+        ctx.render(addTemplate(onAdd, onLinkInput, event.target.value));
+    }
 }
 
-export function addTemplate(onAdd){
+export function addTemplate(onAdd, onLinkInput, link){
     return html`
     <form @submit=${onAdd} class="addForm">
+        ${getVideoId(link)
+        ? html`<img src="https://img.youtube.com/vi/${getVideoId(link)}/hqdefault.jpg">`
+        : ''}
         <h2>Add Videos</h2>
-        <input placeholder="Paste your link" name="link">
+        <input @input="${onLinkInput}" placeholder="Paste your link" name="link">
         <input placeholder="description" name="description">
         <button>Add</button>
     </form>`
