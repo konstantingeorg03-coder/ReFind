@@ -9,8 +9,6 @@ const main = document.querySelector('main');
 function addRender(ctx, next){
     ctx.render = (content) => render(content, main);
 
-    console.log(ctx);
-
     next();
 }
 
