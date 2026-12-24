@@ -121,6 +121,13 @@ header {
     background-color: #1a1a1a;
     border-radius: 20px;
     padding: 12px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background-color: #242424;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5)
 }
 
 .card p {
