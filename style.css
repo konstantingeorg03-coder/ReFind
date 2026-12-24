@@ -24,6 +24,7 @@ a {
     height: auto;
     text-decoration: none;
     border: none;
+    display: block;
 }
 
 form {
@@ -61,7 +62,7 @@ button:hover, .editBtn:hover {
     cursor: pointer;
 }
 
-.videos img:hover, .video-card:hover {
+.thumb:hover img, .video-card:hover {
     cursor: pointer;
     transform: scale(1.04);
 }
@@ -156,6 +157,31 @@ header {
 
 .addForm button:hover {
     background-color: #7c1b1b;
+}
+
+.thumb {
+    cursor: pointer;
+    position: relative;
+}
+
+.playBtn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: 0.2s;
+}
+
+.thumb:hover .playBtn{
+    background-color: #9d2121;
 }
 
 @media (max-width: 600px) {

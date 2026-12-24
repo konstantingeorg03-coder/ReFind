@@ -54,7 +54,10 @@ export function homeTemplate(videos, onDelete, onSearch, onPlay, searchInput, pl
                 ? html`<iframe width="480" height="360" src="https://www.youtube.com/embed/${getVideoId(video.link)}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>
                 <a href=${video.link} target="_blank">Watch with YouTube</a>`
                 : getVideoId(video.link)
-                ? html`<img @click=${() => onPlay(video.id)} src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">`
+                ? html`<div class="thumb" @click=${() => onPlay(video.id)}> 
+                <img src="https://img.youtube.com/vi/${getVideoId(video.link)}/hqdefault.jpg">
+                <span class="playBtn">▶</span>
+                </div>`
                 : html`<a class="video-card" href=${video.link} target="_blank">▶ TikTok</a>`}
                 <p>${video.description}</p>
                 <a href="/edit/${video.id}" class="editBtn">Edit</a>
