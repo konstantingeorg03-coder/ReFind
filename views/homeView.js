@@ -50,7 +50,13 @@ export function homeTemplate(videos, onDelete, onPlay, searchInput, playingId){
         })}
         </div>
 
-        ${videos.length === 0 && !searchInput ? html`<h2 class="empty">No videos yet</h2> <a href="/add">Add Video</a>` : ''}
+        ${videos.length === 0 && !searchInput ? html`
+            <div class="empty">
+                <p>🎬</p>
+                <h2>No videos yet</h2>
+                <a href="/add" class="addBtn">Add Video</a>
+            </div>` 
+            : ''}
         ${videos.length === 0 && searchInput ? html`
             <div class="empty">
                 <p>🔍</p>
