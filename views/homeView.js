@@ -5,10 +5,12 @@ import { deleteVideo } from "../data/videos.js";
 import page from '//unpkg.com/page/page.mjs';
 
 export function homeView(ctx){
+    const params = new URLSearchParams(ctx.querystring);
+    const search = params.get('search') || '';
     const showVideos = getAll();
-    let currentVideos = showVideos; 
+    const searchVideos = showVideos.filter((video) => video.description.toLowerCase().includes(search.toLowerCase()));
 
-    ctx.render(homeTemplate(showVideos, onDelete, onSearch, onPlay));
+    ctx.render(homeTemplate(searchVideos, onDelete, onPlay, search));
 
     function onDelete(id){
         const question = confirm('Are you sure?');
@@ -20,32 +22,14 @@ export function homeView(ctx){
         page.redirect('/');
     }
 
-    function onSearch(event){
-        event.preventDefault();
-
-        const data = new FormData(event.target);
-        const searchInput = data.get('searchVideo');
-        const lowerInput = searchInput.toLowerCase();
-
-        const searchVideos = showVideos.filter((video) => video.description.toLowerCase().includes(lowerInput));
-
-        currentVideos = searchVideos; 
-
-        ctx.render(homeTemplate(searchVideos, onDelete, onSearch, onPlay, searchInput));
-    }
-
     function onPlay(id){
-        ctx.render(homeTemplate(currentVideos, onDelete, onSearch, onPlay, '', id));
+        ctx.render(homeTemplate(searchVideos, onDelete, onPlay, search, id));
     }
 }
 
-export function homeTemplate(videos, onDelete, onSearch, onPlay, searchInput, playingId){
+export function homeTemplate(videos, onDelete, onPlay, searchInput, playingId){
     return html`
     <section>
-        <form @submit=${onSearch}>
-        <input name="searchVideo" placeholder="search video">
-        <button>Search</button>
-        </form>
         <div class="videos">
         ${videos.map((video) => {
             return html`
