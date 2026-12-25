@@ -196,6 +196,11 @@ header {
     margin: 0;
 }
 
+.empty p {
+    font-size: 64px;
+    margin: 0;
+}
+
 @media (max-width: 600px) {
     .videos {
         grid-template-columns: 1fr;
